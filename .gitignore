@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Temp packaging artifacts (upload zips via GitHub Releases)
+dist/
+*.zip
+__pycache__/
+*.pyc
