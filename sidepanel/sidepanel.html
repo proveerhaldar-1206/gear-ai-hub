@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gear AI Hub</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="Gear AI Hub" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Gear AI Hub</span>
+          <span class="brand-sub" id="brandSub">6 providers</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnToggleComposer" title="Prompt Composer & Grab Selection (Alt+Shift+Q)" aria-label="Toggle Prompt Composer"></button>
+        <button class="icon-btn" id="btnToggleSplit" title="Two-Provider Split Comparison (Alt+Shift+S)" aria-label="Toggle Split Comparison"></button>
+        <div class="popover-anchor">
+          <button class="icon-btn" id="btnWidthMenu" title="Sidebar Width & Window Controls" aria-label="Width Controls"></button>
+          <div id="widthPopover" class="popover hidden" role="dialog" aria-label="Width and layout controls">
+            <div class="popover-header">
+              <span>Width &amp; Layout</span>
+              <span class="badge badge-info" id="livePanelWidth">–</span>
+            </div>
+
+            <div class="popover-section">
+              <div class="popover-label">Workspace Width Preset</div>
+              <div class="segmented" id="widthModeGroup">
+                <button data-width-mode="compact" class="seg-btn">Compact</button>
+                <button data-width-mode="standard" class="seg-btn">Standard</button>
+                <button data-width-mode="full" class="seg-btn">Full</button>
+                <button data-width-mode="custom" class="seg-btn">Custom</button>
+              </div>
+              <div class="slider-row hidden" id="customWidthRow">
+                <input type="range" id="customWidthSlider" min="320" max="1100" step="10" value="460" />
+                <span id="customWidthValue">460px</span>
+              </div>
+            </div>
+
+            <div class="popover-section">
+              <div class="popover-label">Companion Window Width</div>
+              <div class="segmented" id="windowWidthGroup">
+                <button data-win-width="400" class="seg-btn">400</button>
+                <button data-win-width="540" class="seg-btn">540</button>
+                <button data-win-width="720" class="seg-btn">720</button>
+                <button data-win-width="960" class="seg-btn">960</button>
+              </div>
+            </div>
+
+            <p class="popover-note">
+              Chrome lets you drag the outer side panel edge to resize directly. Companion windows resize automatically to your chosen width.
+            </p>
+          </div>
+        </div>
+        <button class="icon-btn" id="btnToggleTheme" title="Switch Dark / Light Theme" aria-label="Switch Theme"></button>
+        <button class="icon-btn" id="btnOpenSettings" title="Settings &amp; Providers" aria-label="Open Settings"></button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <div class="hub-body" id="hubBody">
+      <!-- Collapsible Provider Navigation Rail -->
+      <aside class="nav-rail" id="navRail" aria-label="AI Providers">
+        <div class="nav-top">
+          <button class="nav-collapse-btn" id="btnCollapseNav" title="Toggle navigation (Cmd/Ctrl+\)" aria-label="Toggle navigation"></button>
+          <div class="nav-search-wrap" id="navSearchWrap">
+            <span class="nav-search-icon" id="searchIconSlot"></span>
+            <input
+              type="search"
+              id="providerSearch"
+              class="nav-search"
+              placeholder="Search AI… (⌘K)"
+              aria-label="Search AI providers"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <nav class="provider-list" id="providerList" aria-label="Enabled AI providers"></nav>
+
+        <div class="nav-footer">
+          <button class="nav-add-btn" id="btnAddCustom" title="Add custom AI website">
+            <span class="nav-add-icon" id="addIconSlot"></span>
+            <span class="nav-label">Add Custom AI</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Workspace Content Stage -->
+      <main class="workspace" id="workspace">
+        <div class="workspace-inner" id="workspaceInner">
+          <!-- Single Provider View -->
+          <section id="singleView" class="view-pane"></section>
+
+          <!-- Split Comparison View -->
+          <section id="splitView" class="view-pane hidden"></section>
+        </div>
+
+        <!-- Collapsible Prompt Composer Drawer -->
+        <section id="composerDrawer" class="composer hidden" aria-label="Prompt Composer">
+          <div class="composer-bar">
+            <div class="composer-title">
+              <span id="composerIconSlot"></span>
+              <span>Prompt Bridge</span>
+              <span class="badge badge-neutral" id="composerTargetBadge">ChatGPT</span>
+            </div>
+            <div class="composer-bar-actions">
+              <button class="btn btn-sm" id="btnGrabSelection" title="Grab highlighted text from the active browser tab"></button>
+              <button class="icon-btn btn-icon-sm" id="btnCloseComposer" title="Hide composer" aria-label="Hide composer"></button>
+            </div>
+          </div>
+
+          <div class="template-pills" id="templatePills" role="group" aria-label="Prompt templates"></div>
+
+          <textarea
+            id="composerInput"
+            class="field-textarea composer-textarea"
+            placeholder="Paste text or click 'Grab Selection' to pull highlighted text from any webpage…"
+          ></textarea>
+
+          <div class="composer-footer">
+            <button class="btn btn-sm" id="btnCopyPrompt"></button>
+            <button class="btn btn-sm btn-primary" id="btnSendPrompt"></button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Custom AI Modal -->
+  <div id="customModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="customModalTitle">Add Custom AI Website</h2>
+        <button class="icon-btn" id="btnCloseCustomModal" aria-label="Close modal"></button>
+      </div>
+
+      <form id="customProviderForm" class="modal-form" novalidate>
+        <input type="hidden" id="customId" />
+
+        <div class="form-row">
+          <label for="customName">Display Name *</label>
+          <input id="customName" class="field-input" type="text" placeholder="e.g. Perplexity, Mistral, Local Ollama UI" required />
+        </div>
+
+        <div class="form-row">
+          <label for="customUrl">Website URL *</label>
+          <input id="customUrl" class="field-input" type="url" placeholder="https://www.perplexity.ai/" required />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="customIcon">Icon (Emoji or 1–2 letters)</label>
+            <input id="customIcon" class="field-input" type="text" maxlength="4" placeholder="AI or ✨" />
+          </div>
+          <div class="form-row">
+            <label for="customOpenMode">Default Launch Mode</label>
+            <select id="customOpenMode" class="field-select">
+              <option value="smart">Smart (respect framing)</option>
+              <option value="embed">Try Embedded Sidebar</option>
+              <option value="tab">Open in Browser Tab</option>
+              <option value="window">Open Companion Window</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Accent Color</label>
+          <div class="color-swatches" id="colorSwatches">
+            <button type="button" class="swatch active" data-color="#38bdf8" style="--sw:#38bdf8" aria-label="Cyan"></button>
+            <button type="button" class="swatch" data-color="#818cf8" style="--sw:#818cf8" aria-label="Indigo"></button>
+            <button type="button" class="swatch" data-color="#10b981" style="--sw:#10b981" aria-label="Emerald"></button>
+            <button type="button" class="swatch" data-color="#f59e0b" style="--sw:#f59e0b" aria-label="Amber"></button>
+            <button type="button" class="swatch" data-color="#fb7185" style="--sw:#fb7185" aria-label="Rose"></button>
+            <button type="button" class="swatch" data-color="#a855f7" style="--sw:#a855f7" aria-label="Violet"></button>
+            <input type="color" id="customColorPicker" class="swatch-custom" value="#38bdf8" title="Custom color" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="customPromptTpl">Optional Prompt Query URL</label>
+          <input id="customPromptTpl" class="field-input" type="text" placeholder="https://www.perplexity.ai/search?q={{prompt}}" />
+          <span class="field-hint">Use <code>{{prompt}}</code> where selected text should be encoded.</span>
+        </div>
+
+        <div id="customFormError" class="form-error hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelCustomModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveCustomProvider">Save Provider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
