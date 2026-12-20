@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings – Gear AI Hub</title>
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="settings-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="settings-nav">
+      <div class="settings-brand">
+        <img src="../icons/icon48.png" alt="Gear AI Hub" />
+        <div>
+          <div class="settings-brand-title">Gear AI Hub</div>
+          <div class="settings-brand-ver" id="extVersion">v1.0.0</div>
+        </div>
+      </div>
+
+      <nav class="settings-tabs" aria-label="Settings sections">
+        <button class="tab-btn active" data-tab="providers" id="tabBtnProviders"></button>
+        <button class="tab-btn" data-tab="appearance" id="tabBtnAppearance"></button>
+        <button class="tab-btn" data-tab="workflow" id="tabBtnWorkflow"></button>
+        <button class="tab-btn" data-tab="privacy" id="tabBtnPrivacy"></button>
+      </nav>
+
+      <div class="settings-nav-footer">
+        <button class="btn btn-sm" id="btnExportFooter" style="width:100%"></button>
+      </div>
+    </aside>
+
+    <!-- Main Settings Content -->
+    <main class="settings-main">
+      <!-- Providers Tab -->
+      <section class="tab-panel" id="panel-providers">
+        <div class="panel-header">
+          <div>
+            <h1>AI Providers</h1>
+            <p>Enable, disable, reorder, check framing compatibility, or add custom AI websites.</p>
+          </div>
+          <button class="btn btn-primary" id="btnAddProvider"></button>
+        </div>
+
+        <div class="toolbar-row">
+          <input id="optProviderSearch" type="search" class="field-input" placeholder="Filter providers by name or URL…" style="max-width:340px" />
+          <div class="summary-badges" id="providerSummary"></div>
+        </div>
+
+        <div class="provider-cards" id="providerCards"></div>
+      </section>
+
+      <!-- Appearance & Layout Tab -->
+      <section class="tab-panel hidden" id="panel-appearance">
+        <div class="panel-header">
+          <div>
+            <h1>Appearance &amp; Layout</h1>
+            <p>Customize theme, sidebar rail state, workspace width presets, and split comparison behavior.</p>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h2>Theme</h2>
+          <div class="theme-grid" id="themeGrid">
+            <button type="button" class="theme-card" data-theme-pref="dark">
+              <div class="theme-preview dark-prev"><span></span><span></span></div>
+              <strong>Dark Obsidian</strong>
+              <small>Low-glare precision dark UI</small>
+            </button>
+            <button type="button" class="theme-card" data-theme-pref="light">
+              <div class="theme-preview light-prev"><span></span><span></span></div>
+              <strong>Crisp Light</strong>
+              <small>High-contrast daylight workspace</small>
+            </button>
+            <button type="button" class="theme-card" data-theme-pref="system">
+              <div class="theme-preview sys-prev"><span></span><span></span></div>
+              <strong>Match System</strong>
+              <small>Follows OS appearance setting</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h2>Width &amp; Navigation</h2>
+          <div class="setting-row">
+            <div>
+              <strong>Workspace Width Preset</strong>
+              <p>Controls inner content width inside the Chrome side panel (outer panel width is dragged in Chrome).</p>
+            </div>
+            <select id="optWidthMode" class="field-select" style="width:160px">
+              <option value="compact">Compact (380px)</option>
+              <option value="standard">Standard (560px)</option>
+              <option value="full">Full Width</option>
+              <option value="custom">Custom px</option>
+            </select>
+          </div>
+
+          <div class="setting-row" id="optCustomWidthRow">
+            <div>
+              <strong>Custom Inner Width</strong>
+              <p>Used when Workspace Width Preset is set to Custom.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;width:210px">
+              <input type="range" id="optCustomWidthSlider" min="320" max="1100" step="10" style="flex:1;accent-color:var(--accent)" />
+              <span id="optCustomWidthLabel" style="width:46px;text-align:right;font-family:var(--font-mono);font-size:12px">460px</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Companion Window Width</strong>
+              <p>Default width when popping a provider into a dedicated floating window.</p>
+            </div>
+            <select id="optCompanionWidth" class="field-select" style="width:160px">
+              <option value="400">400 px</option>
+              <option value="540">540 px</option>
+              <option value="720">720 px</option>
+              <option value="960">960 px</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Collapse Navigation Rail by Default</strong>
+              <p>Keep only compact provider icons visible to maximize workspace area.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="optNavCollapsed" /><span class="switch-slider"></span></label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Split Comparison Layout</strong>
+              <p>Auto switches between side-by-side and stacked based on panel width.</p>
+            </div>
+            <select id="optSplitLayout" class="field-select" style="width:160px">
+              <option value="auto">Auto</option>
+              <option value="horizontal">Side-by-Side</option>
+              <option value="vertical">Stacked</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Attempt Embedded View by Default</strong>
+              <p>Tries loading all providers inside an iframe first. Note: official sites with X-Frame-Options / CSP will still be blocked by Chrome (no bypass).</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="optEmbedDefault" /><span class="switch-slider"></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow & Shortcuts Tab -->
+      <section class="tab-panel hidden" id="panel-workflow">
+        <div class="panel-header">
+          <div>
+            <h1>Workflow &amp; Shortcuts</h1>
+            <p>Configure tab reuse, context menus, prompt templates, and keyboard navigation.</p>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h2>Browser Integration</h2>
+
+          <div class="setting-row">
+            <div>
+              <strong>Reuse Existing Provider Tabs</strong>
+              <p>Focus an already-open tab for ChatGPT, Gemini, Claude, etc. instead of opening duplicates.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="optReuseTab" /><span class="switch-slider"></span></label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Enable Right-Click Context Menu</strong>
+              <p>Adds “Ask Gear AI Hub” submenu when text is highlighted on any webpage.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="optContextMenu" /><span class="switch-slider"></span></label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Auto-Copy Prompt on Send</strong>
+              <p>Copies prompts to your clipboard whenever sending to a provider or launching split windows.</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="optAutoCopy" /><span class="switch-slider"></span></label>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h2>Prompt Templates</h2>
+          <div class="setting-row">
+            <div>
+              <strong>Default Context-Menu Template</strong>
+              <p>Applied automatically when sending selected text from a webpage.</p>
+            </div>
+            <select id="optPromptTpl" class="field-select" style="width:180px"></select>
+          </div>
+
+          <div style="margin-top:12px">
+            <label for="optCustomTpl" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary)">
+              Custom Template (use <code>{{text}}</code> placeholder)
+            </label>
+            <textarea id="optCustomTpl" class="field-textarea" placeholder="Explain this like I'm a senior engineer:&#10;&#10;{{text}}"></textarea>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+            <h2 style="margin:0">Keyboard Shortcuts</h2>
+            <button type="button" class="btn btn-sm" id="btnCustomizeShortcuts">Customize in Chrome</button>
+          </div>
+          <div class="shortcuts-table" id="shortcutsTable">
+            <div class="shortcut-row"><span>Open Gear AI Hub side panel</span><kbd>Alt+Shift+G</kbd></div>
+            <div class="shortcut-row"><span>Switch to next enabled provider</span><kbd>Alt+Shift+N</kbd></div>
+            <div class="shortcut-row"><span>Grab selected text into composer</span><kbd>Alt+Shift+Q</kbd></div>
+            <div class="shortcut-row"><span>Toggle split comparison mode</span><kbd>Alt+Shift+S</kbd></div>
+            <div class="shortcut-row"><span>Focus provider search (inside panel)</span><kbd>⌘ / Ctrl + K</kbd></div>
+            <div class="shortcut-row"><span>Collapse / expand nav rail (inside panel)</span><kbd>⌘ / Ctrl + \</kbd></div>
+            <div class="shortcut-row"><span>Quick-switch providers 1–9 (inside panel)</span><kbd>1 – 9</kbd></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compatibility & Privacy Tab -->
+      <section class="tab-panel hidden" id="panel-privacy">
+        <div class="panel-header">
+          <div>
+            <h1>Compatibility &amp; Privacy</h1>
+            <p>Full transparency on how Gear AI Hub handles site restrictions, permissions, and local storage.</p>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h2>Privacy Guarantees</h2>
+          <div class="check-grid">
+            <div class="check-item"><span class="check-dot ok"></span>Never collects passwords or login credentials.</div>
+            <div class="check-item"><span class="check-dot ok"></span>Never extracts or transmits browser cookies.</div>
+            <div class="check-item"><span class="check-dot ok"></span>Never sends conversations or selections to external servers.</div>
+            <div class="check-item"><span class="check-dot ok"></span>Never strips X-Frame-Options or CSP security headers.</div>
+            <div class="check-item"><span class="check-dot ok"></span>All preferences &amp; custom sites stay in <code>chrome.storage.local</code>.</div>
+            <div class="check-item"><span class="check-dot ok"></span>One-time prompt handoffs live briefly in RAM (<code>storage.session</code>).</div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h2>Split-Screen Research Findings</h2>
+          <p class="body-copy">
+            Most major consumer AI web apps (ChatGPT, Grok, Gemini, Claude, DeepSeek, Microsoft Copilot) send
+            <code>X-Frame-Options: DENY</code> or strict <code>Content-Security-Policy: frame-ancestors</code> headers.
+            To preserve security and normal browser logins without bypassing policies, Gear AI Hub implements <strong>two honest split modes</strong>:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>In-Panel Dual View:</strong> Displays two resizable panes inside the side panel (ideal for embed-compatible custom AI sites, self-hosted UIs, and quick fallback cards).</li>
+            <li><strong>Native Dual Windows:</strong> Tiles two full Chrome windows side-by-side covering your display — works with <em>every</em> official AI site while keeping full logins, extensions, and security intact.</li>
+          </ul>
+        </div>
+
+        <div class="card-section">
+          <h2>Permissions Audit</h2>
+          <div class="perm-table">
+            <div class="perm-row"><code>sidePanel</code><span>Displays the persistent Gear AI Hub sidebar.</span></div>
+            <div class="perm-row"><code>storage</code><span>Stores preferences, provider list, and temporary prompt handoffs locally.</span></div>
+            <div class="perm-row"><code>contextMenus</code><span>Adds right-click “Ask Gear AI Hub” menu for selected webpage text.</span></div>
+            <div class="perm-row"><code>activeTab</code> + <code>scripting</code><span>Reads highlighted text on demand only when you click Grab Selection.</span></div>
+            <div class="perm-row"><code>tabs</code><span>Reuses existing AI provider tabs instead of opening duplicates.</span></div>
+            <div class="perm-row"><code>clipboardWrite</code><span>Copies selected prompts cleanly to your clipboard.</span></div>
+            <div class="perm-row"><code>optional_host_permissions</code><span>Requested per-origin only if you click “Check Headers”.</span></div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h2>Backup &amp; Reset</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn" id="btnExportJson"></button>
+            <label class="btn" style="cursor:pointer">
+              <span id="importLabelSlot"></span>
+              <input type="file" id="importJsonInput" accept="application/json" class="sr-only" />
+            </label>
+            <button type="button" class="btn btn-danger" id="btnResetAll"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Provider Modal -->
+  <div id="optModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="optModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="optModalTitle">Add Custom AI Website</h2>
+        <button class="icon-btn" id="btnOptCloseModal" aria-label="Close modal"></button>
+      </div>
+      <form id="optProviderForm" class="modal-form" novalidate>
+        <input type="hidden" id="optPId" />
+        <div class="form-row">
+          <label for="optPName">Display Name *</label>
+          <input id="optPName" class="field-input" type="text" placeholder="e.g. Perplexity" required />
+        </div>
+        <div class="form-row">
+          <label for="optPUrl">Website URL *</label>
+          <input id="optPUrl" class="field-input" type="url" placeholder="https://www.perplexity.ai/" required />
+        </div>
+        <div class="form-row">
+          <label for="optPDesc">Description</label>
+          <input id="optPDesc" class="field-input" type="text" placeholder="Short description shown on the launch card" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="optPIcon">Icon (Emoji or 1–2 chars)</label>
+            <input id="optPIcon" class="field-input" type="text" maxlength="4" placeholder="PX" />
+          </div>
+          <div class="form-row">
+            <label for="optPColor">Accent Color</label>
+            <input id="optPColor" class="field-input" type="color" value="#38bdf8" style="height:36px;padding:3px" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="optPOpenMode">Launch Mode</label>
+            <select id="optPOpenMode" class="field-select">
+              <option value="smart">Smart (respect framing)</option>
+              <option value="embed">Attempt Embedded</option>
+              <option value="tab">Browser Tab</option>
+              <option value="window">Companion Window</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="optPEmbedStatus">Known Compatibility</label>
+            <select id="optPEmbedStatus" class="field-select">
+              <option value="unknown">Unknown</option>
+              <option value="restricted">Restricted (Tab/Win)</option>
+              <option value="compatible">Embed Ready</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="optPPromptTpl">Optional Prompt Query URL</label>
+          <input id="optPPromptTpl" class="field-input" type="text" placeholder="https://www.perplexity.ai/search?q={{prompt}}" />
+        </div>
+        <div id="optFormError" class="form-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnOptCancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Provider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
