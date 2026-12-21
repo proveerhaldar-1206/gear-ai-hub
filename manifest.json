@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Gear AI Hub – Multi AI Sidebar",
   "short_name": "Gear AI Hub",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Access ChatGPT, Grok, Gemini, Claude, DeepSeek, Copilot & custom AI sites in a unified Chrome side panel with split compare.",
   "minimum_chrome_version": "116",
   "icons": {
