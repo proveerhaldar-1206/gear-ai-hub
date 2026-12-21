@@ -15,6 +15,7 @@ export const DEFAULT_PREFERENCES = {
   workspaceCustomWidth: 460, // px for custom inner max-width
   companionWindowWidth: 520, // px for dedicated popup window
   reuseExistingTab: true,
+  singleClickOpenTab: true,
   contextMenuEnabled: true,
   promptTemplateId: 'raw',
   customPromptTemplate: '{{text}}',
