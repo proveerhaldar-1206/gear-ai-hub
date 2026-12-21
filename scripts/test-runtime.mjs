@@ -183,7 +183,7 @@ await test('onInstalled configures side panel & builds context menus for 6 defau
 await test('PING returns current extension version', async () => {
   const res = await mock.sendRuntimeMessage({ type: 'PING' });
   assert.equal(res.ok, true);
-  assert.equal(res.version, '1.0.0');
+  assert.equal(res.version, '1.1.0');
 });
 
 await test('OPEN_PROVIDER_TAB reuses existing open tab for ChatGPT (preserves login)', async () => {
