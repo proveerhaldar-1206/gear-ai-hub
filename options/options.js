@@ -276,6 +276,7 @@ function renderPreferences() {
   document.getElementById('optSplitLayout').value = prefs.splitLayout || 'auto';
   document.getElementById('optEmbedDefault').checked = Boolean(prefs.embedAttemptByDefault);
 
+  document.getElementById('optSingleClickTab').checked = prefs.singleClickOpenTab !== false;
   document.getElementById('optReuseTab').checked = prefs.reuseExistingTab !== false;
   document.getElementById('optContextMenu').checked = prefs.contextMenuEnabled !== false;
   document.getElementById('optAutoCopy').checked = prefs.autoCopyOnSend !== false;
@@ -468,6 +469,10 @@ function bindEvents() {
   });
 
   // Workflow controls
+  document.getElementById('optSingleClickTab').addEventListener('change', async (e) => {
+    state = await updatePreferences({ singleClickOpenTab: e.target.checked });
+  });
+
   document.getElementById('optReuseTab').addEventListener('change', async (e) => {
     state = await updatePreferences({ reuseExistingTab: e.target.checked });
   });
