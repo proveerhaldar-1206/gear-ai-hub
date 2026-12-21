@@ -209,7 +209,7 @@ function renderProviderList() {
           class="provider-item ${isActive || isSplitMember ? 'active' : ''}"
           data-provider-id="${escapeHtml(p.id)}"
           data-provider-theme="${escapeHtml(p.iconKey || p.id)}"
-          title="${escapeHtml(p.name)} — ${escapeHtml(p.url)}"
+          title="${escapeHtml(p.name)}${!state.splitMode && (p.openMode === 'tab' || (state.preferences?.singleClickOpenTab !== false && p.openMode !== 'embed')) ? ' — Click to open in full tab' : ''} — ${escapeHtml(p.url)}"
           style="--provider-accent: ${escapeHtml(p.accent || '#38bdf8')}"
         >
           <span class="provider-avatar">
@@ -725,6 +725,7 @@ function renderComposer() {
 }
 
 async function selectProvider(providerId) {
+  const provider = state.providers.find((p) => p.id === providerId);
   if (state.splitMode) {
     // Update left slot in split mode for quick comparison swapping
     state = await updateState((s) => {
@@ -740,6 +741,25 @@ async function selectProvider(providerId) {
   }
   renderProviderList();
   renderWorkspace();
+
+  const shouldOpenTabOnClick =
+    provider &&
+    !state.splitMode &&
+    (provider.openMode === 'tab' ||
+      (state.preferences?.singleClickOpenTab !== false && provider.openMode !== 'embed'));
+
+  if (shouldOpenTabOnClick) {
+    const res = await sendMsg({ type: 'OPEN_PROVIDER_TAB', providerId });
+    if (res?.ok) {
+      showToast(
+        res.reused
+          ? `Switched to ${provider.shortName || provider.name} tab`
+          : `Opened ${provider.shortName || provider.name} in full tab`
+      );
+    } else {
+      showToast(res?.error || 'Could not open tab');
+    }
+  }
 }
 
 async function toggleSplitMode(forceValue) {
